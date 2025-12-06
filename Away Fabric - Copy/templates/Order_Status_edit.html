@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Order Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Order_Status_edit.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+
+</head>
+
+<body>
+    <form action="{{ url_for('edit_Order_status') }}" method="POST" enctype="multipart/form-data">
+        <div class="container">
+
+            <!-- Image Preview Section -->
+            <div class="image-container">
+                <label for="image">Product Image:</label>
+                <div id="imagePreviewContainer">
+                    <h3>Image Preview:</h3>
+                    <img id="imagePreview" src="{{ url_for('static', filename=product['image']) }}" alt="Image Preview">
+                </div>
+            </div>
+
+            <!-- Form Section -->
+            <div class="form-container">
+                <h1>Edit Order Status</h1>
+                
+                <!-- Quantity (Display as Text) -->
+                <label for="quantity">Quantity:</label>
+                <p>{{ product.quantity }}</p> <!-- Display as Text -->
+                <input name="order_id" type="hidden" value="{{product.order_id}}">
+                <!-- Size (Display as Text) -->
+                <label for="size">Size:</label>
+                <p>{{ product.size }}</p> <!-- Display as Text -->
+
+                <!-- Order Status -->
+                <label for="status">Order Status:</label>
+                <select name="status" id="status" required>
+                    <option value="Order Placed" {% if product.status == 'Order Placed' %}selected{% endif %}>Order Placed</option>
+                    <option value="Order Processed" {% if product.status == 'Order Processed' %}selected{% endif %}>Order Processed</option>
+                    <option value="Shipped" {% if product.status == 'Shipped' %}selected{% endif %}>Shipped</option>
+                    <option value="Out for Delivery" {% if product.status == 'Out for Delivery' %}selected{% endif %}>Out for Delivery</option>
+                    <option value="Delivered" {% if product.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                </select>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submit">Update Order Status</button>
+
+                <!-- Back Button -->
+                <a href="{{ url_for('Order_Status') }}" class="back-btn">
+                    <button type="button" id="backButton">Back to Order Status</button>
+                </a>
+            </div>
+
+        </div>
+    </form>
+
+</body>
+
+</html>

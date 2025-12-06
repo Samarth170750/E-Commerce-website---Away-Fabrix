@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart Page</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cart.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1>Shopping Cart</h1>
+  </header>
+
+  {% if cart %}
+  <div class="cart-container">
+    <form action="/place_order" method="post">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Size</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Discount Price</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in cart %}
+          <tr class="cart-item" data-price="{{ product.selling_price }}">
+            <td class="product-info">
+              <img src="{{ url_for('static', filename=product['images']) }}" alt="Product Image">
+              <span>{{ product.name }}</span>
+            </td>
+            <td>{{ product.size }}</td>
+            <td>{{ product.selling_price }}</td>
+            <td>
+              <input type="number" value="{{ product.quantity }}" min="1" class="quantity-input" onchange="updateTotal(this)" onkeydown="preventEnter(event)">
+            </td>
+            <td>${{ product.discount_price }}</td>
+            <td class="total-price">
+              <span class="total">{{ (product.selling_price * product.quantity) - (product.discount_price * product.quantity) }}</span>
+            </td>
+            <td>
+              <input type="hidden" name="product_id" value="{{ product._id }}">
+              <button class="remove-btn" onclick="removeProduct(this); event.preventDefault();">Remove</button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary">
+        <h2>Cart Summary</h2>
+        <div class="summary-item">
+          <span>Total:</span>
+          <span name="total_price" id="total">$0.00</span>
+        </div>
+        <button class="checkout-btn" onclick="proceedToCheckout(); event.preventDefault();">Proceed to Checkout</button>
+      </div>
+    </form>
+  </div>
+  {% else %}
+  <div class="cart--container">
+    <img src="{{ url_for('static', filename='bag.png') }}" alt="" style="height: 80vh;">
+  </div> 
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='cart.js') }}"></script>
+
+</body>
+</html>

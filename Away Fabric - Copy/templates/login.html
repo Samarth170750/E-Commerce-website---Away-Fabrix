@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+
+</head>
+<body>
+    <!-- Background Video -->
+    <video autoplay loop muted playsinline class="bg-video">
+        <source src="{{ url_for('static', filename='bg.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Overlay for background blur effect -->
+    <div class="bg-overlay"></div>
+    <div class="Container">
+    <!-- Login Container -->
+    <div class="circle"></div>
+    <div class="hanger">
+        <div class="hanger-wire left"></div>
+        <div class="hanger-wire right"></div>
+    </div>
+    <div class="shirt">
+        <div class="shirt-sleeve left"></div>
+        <div class="shirt-sleeve right"></div>
+        <div class="shirt-body">
+            <div class="login-container">
+                <form class="login-form" action="/" method="post">
+                    <h2>Login</h2>
+                    <div class="input-group">
+                        <b><label for="username">Email ID</label></b>
+                        <input type="text" id="username" name="email" required>
+                    </div>
+                    <div class="input-group">
+                        <b><label for="password">Password</label></b>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <a class="apply" href="/verify_email">Forgot Password?</a>
+                    <button type="submit" class="btn">Login</button>
+                    <p class="switch-form">To create an account <a href="/signup">Sign up</a></p>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+    </div>
+    <script src="{{ url_for('static', filename='button.js') }}"></script>
+
+</body>
+</html>

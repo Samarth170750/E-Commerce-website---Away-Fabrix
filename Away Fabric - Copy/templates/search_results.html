@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='search_results.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Go Back Button -->
+        <button class="go-back-btn" onclick="window.location.href='/home'">&#8592;</button>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <form action="/product_search" method="GET" style="display: flex; width: 100%; justify-content: center;">
+                <input type="text" name="searched" class="search-input" placeholder="Search products..." value="{{ search_query }}" required>
+                <button type="submit" class="search-btn">🔍</button>
+            </form>
+            <!-- Suggestions container -->
+            <div class="suggestions"></div>
+        </div>
+
+        <h3>Search Results for "{{ search_query }}":</h3>
+        
+        <div id="product-list" class="product-list">
+            {% for product in products %}
+                <a href="/product?product_id={{ product['_id'] }}" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        <img src="{{ url_for('static', filename=product['images']) }}" alt="{{ product['name'] }}" style="max-width: 200px; max-height: 200px;">
+                        <h4>{{ product['name'] }}</h4>
+                        <p><strong>Category:</strong> {{ product['category'] }}</p>
+                        <p><strong>Subcategory:</strong> {{ product['subcategory'] }}</p>
+                        <p class="price">₹{{ product['selling_price'] }}</p>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+
+        <!-- Placeholder for loading -->
+        <div id="loading" class="loading" style="display: none;">Loading...</div>
+
+        <!-- No results message -->
+        <p class="no-results" style="display: none;">No products found matching your search.</p>
+    </div>
+
+    <script>
+        const unique_names = {{ unique_names | tojson }};
+        const unique_keywords = {{ unique_keywords | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='search_results.js') }}"></script>
+</body>
+</html>

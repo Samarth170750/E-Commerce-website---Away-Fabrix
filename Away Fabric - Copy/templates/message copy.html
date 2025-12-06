@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='message.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <div class="tick">&#10004;</div> <!-- Green tick with pulse effect -->
+        <p>{{ body_message }}</p>
+        <button onclick="window.history.back()">OK</button>
+    </div>
+    <script src="{{ url_for('static', filename='button.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Order_Status.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="/Product_List">Product</a></li>
+                <li><a href="/Home_image">Home Page Image</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="main-content">
+            <!-- Search Bar -->
+            <form action="/Order_Status" method="post"> 
+                <div class="search-bar">
+                    <input name="search" type="text" id="searchInput" placeholder="Search products...">
+                    <button>Search</button>
+                </div>
+            </form>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid">
+                <!-- Example Product Cards -->
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+                
+                {% if not order %}
+                    <p>No order found. Please search for a valid order ID.</p>
+                {% else %}
+                
+                    <div class="product-card">
+                        <img src="{{ url_for('static', filename=order['image']) }}" alt="Product Image">
+                        <div class="product-details">
+                            <p class="product-name">Status: {{ order.status }}</p>
+                            <form action="/edit_Order_status">
+                                <input type="hidden" name="order_id" value="{{ order.order_id }}">
+                                <button class="edit-button">Edit</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+/* Remove default margin and padding */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: #f9f9f9;
+    font-family: Arial, sans-serif;
+}
+
+/* Container */
+.container {
+    display: flex;
+    flex-direction: column; /* Change to column layout for smaller screens */
+    gap: 1rem;
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    width: 95%;
+    margin-top: 20px;
+}
+
+/* Image container */
+.image-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-bottom: 1px solid #ccc; /* Adjust for column layout */
+    padding-bottom: 1rem;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* Form container */
+.form-container {
+    width: 100%;
+}
+
+/* Adjust thumbnail styles */
+.thumbnail-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    flex-wrap: nowrap;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Form heading */
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: #333;
+    text-align: center;
+}
+
+/* Label styles */
+label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* Input and textarea styles */
+input[type="text"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+textarea {
+    resize: none;
+}
+
+/* Button styles */
+button {
+    padding: 0.8rem;
+    margin-bottom: 10px;
+    background-color: #007bff;
+    color: #fff;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.add-image-btn {
+    background-color: #28a745;
+}
+
+.add-image-btn:hover {
+    background-color: #218838;
+}
+
+/* Remove button styling for red color */
+.remove-image-btn,
+.remove-color-btn,
+.remove-size-btn,
+.remove-keywords-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.remove-image-btn:hover,
+.remove-color-btn:hover,
+.remove-size-btn:hover,
+.remove-keywords-btn:hover {
+    background-color: darkred;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .container {
+        flex-direction: row; /* Switch to row layout for larger screens */
+    }
+
+    .image-container {
+        width: 40%;
+        border-right: 1px solid #ccc; /* Add right border for larger screens */
+        padding-right: 1rem;
+        padding-bottom: 0;
+    }
+
+    .form-container {
+        width: 60%;
+    }
+}
+
+/* Adjust font sizes for smaller screens */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+        font-size: 0.9rem;
+    }
+
+    button {
+        font-size: 0.9rem;
+    }
+}

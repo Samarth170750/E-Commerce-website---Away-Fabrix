@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Away Fabrix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container d-flex justify-content-between">
+
+            <a class="navbar-brand">
+                <img src="{{ url_for('static', filename='images.png') }}" alt="Away Fabrix" style="height: 8vh; margin-top: 10%;margin-left: 5%;">
+            </a> 
+           
+            <div class="nav-buttons">
+                <button class="cart-btn" onclick="window.location.href='/cart';">Cart 🛒</button>
+                <button class="history-btn" onclick="window.location.href='/history';">History 📜</button>
+                <button class="history-btn" onclick="window.location.href='/AboutUs';">About Us🗒️</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Other Sections -->
+    <section id="home" class="hero-section">
+        <div id="slideshow" class="slideshow">
+            {% for image in Images %}
+            <div class="slide">
+                <img src="{{ url_for('static', filename=image['image']) }}" alt="Image {{ loop.index }}" class="slide-img">
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section py-5">
+        <div class="container text-center">
+            <div class="search-bar d-flex">
+                <form action='/product_search'>
+                    <div class="r">
+                        <input type="text" name="searched" class="search-input" placeholder="Search...">
+                        <button type="submit" class="search-btn">🔍</button>
+                    </div>
+                </form>                
+            </div>
+            <h2 id="cat">Shop by Categories</h2>
+            <div class="row mt-4">
+                <!-- Men's Wear Box -->
+                <div class="col-md-12">
+                    <div class="category-box">
+                        <h2>Men's Products</h2>
+                        <form action="/product">
+                            <div class="product-row">
+                                {% for product in men_products %}
+                                    <a href="/product?product_id={{ product._id }}" style="text-decoration: none; color: inherit;">
+                                        <div class="product-box">
+                                            <img src="{{ url_for('static', filename=product['images']) }}" alt="{{ product.name }}" class="img-fluid" style="max-width: 200px; max-height: 200px;">
+                                            <p class="product-name">{{ product.name }}</p>
+                                            <p class="product-price">₹{{ product.selling_price }}</p>
+                                        </div>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </form>
+                    </div>
+                    <div class="category-box">
+                        <h2>Women's Products</h2>
+                        <form action="/product">
+                            <div class="product-row">
+                                {% for product in women_products %}
+                                    <a href="/product?product_id={{ product._id }}" style="text-decoration: none; color: inherit;">
+                                        <div class="product-box">
+                                            <img src="{{ url_for('static', filename=product['images']) }}" alt="{{ product.name }}" class="img-fluid" style="max-width: 200px; max-height: 200px;">
+                                            <p class="product-name">{{ product.name }}</p>
+                                            <p class="product-price">₹{{ product.selling_price }}</p>
+                                        </div>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </form>   
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-links">
+            <a href="https://www.facebook.com/people/Away-Fabrix/61566827744021/" target="_blank">Facebook</a>
+            <a href="https://www.instagram.com/away_fabrix/" target="_blank">Instagram</a>
+        </div>
+        
+        <div class="footer-info">
+            <p>&copy; 2024 Your Company Name. All Rights Reserved.</p>
+            <p>Made with ❤️ by Your Team</p>
+        </div>
+    </footer>
+
+    <script>
+        // Pass Python data to JavaScript as JSON
+        const unique_names = {{ unique_names | tojson | safe }};
+        const unique_keywords = {{ unique_keywords | tojson | safe }};
+    </script>
+    <script src="{{ url_for('static', filename='home.js') }}"></script>
+
+</body>
+
+</html>

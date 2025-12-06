@@ -1,0 +1,434 @@
+/* ====================
+   General Styles
+==================== */
+:root {
+    --bg-color: #f4f4f4;
+    --primary-color:#36393f;
+    --secondary-color: #828b9d;
+    --text-color: #030303;
+    --textt-color:white;
+}
+
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: bold;
+    color: var(--text-color);
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Default fallback font for other text */
+    font-style:initial;}
+
+p {
+    margin-bottom: 10px;
+}
+
+/* ====================
+   Navbar Styles
+==================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+    background-color: var(--primary-color);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Aligns items vertically in the center */
+    text-align: center;
+}
+
+
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-left: 0px;
+    align-items: center;
+    margin-top: -5px; /* Move the text upward */
+}
+
+
+
+.history-btn{
+    background-color: var(--bg-color);
+    border-radius: 20px ;
+    border: 0px;
+    padding: 4px 9px; /* Increase padding to make the button larger */
+    font-size: 15px;
+    margin-right: 10px;
+
+}
+
+.cart-btn{
+    background-color: var(--bg-color);
+    border-radius: 20px ;
+    border: 0px;
+    padding: 4px 9px; /* Increase padding to make the button larger */
+    font-size: 15px;
+    margin-right: 10px;
+}
+
+.history-btn:hover{
+    background-color: var(--bg-color);
+}
+
+.cart-btn:hover{
+    background-color: var(--bg-color);
+
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* To position the suggestion box relative to the bar */
+    width: 100%; /* Ensures it spans a suitable width */
+}
+
+.r {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px; /* Optional: ensures the container takes full height */
+    width: 100%;
+}
+
+.search-input {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    width: 1000px; /* Matches suggestion box width */
+    border-right: none;
+    border-radius: 5px 0 0 5px; /* Rounded edges for consistency */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow to match suggestions */
+}
+
+.search-btn {
+    background-color: var(--primary-color);
+    border: 1px solid #ccc;
+    color: white;
+    padding: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-left: none;
+    border-radius: 0 5px 5px 0; /* Matches search-input edges */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.search-btn:hover {
+    background-color: var(--secondary-color);
+    transform: scale(1.05); /* Slight hover effect */
+}
+
+.suggestions {
+    position: absolute;
+    top: 60%; /* Positioned just below the search bar */
+    left: 49%; /* Center the suggestions horizontally */
+    transform: translateX(-50%); /* Adjust the position to center */
+    width: 1000px; /* Matches search-input width */
+    background: white;
+    border: 1px solid #ccc;
+    max-height: 150px; /* Prevents excessive height */
+    overflow-y: auto;
+    z-index: 1000;
+    border-radius: 0 0 5px 5px; /* Rounded corners at the bottom */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Matches search bar shadow */
+}
+
+
+.suggestion-item {
+    padding: 10px;
+    font-size: 1rem;
+    color: var(--text-color);
+    cursor: pointer;
+    border-bottom: 1px solid #eee; /* Subtle divider between items */
+    transition: background 0.3s ease;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none; /* Remove divider for last item */
+}
+
+.suggestion-item:hover {
+    background: #f9f9f9; /* Light hover effect */
+}
+
+/* ====================
+   Hero Section Styles
+==================== */
+#slideshow {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    background: #000; /* Fallback background color */
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* Start with slides hidden */
+    transition: opacity 1s ease-in-out; /* Smooth fade-in/out effect */
+}
+
+/* Images inside the slides */
+.slide img {
+    width: 100%; /* Ensure the image stretches to the full width of the container */
+    height: 100%; /* Ensure the image stretches to the full height of the container */
+    max-width: 100%; /* Prevent the image from becoming larger than the container */
+    max-height: 100%; /* Prevent the image from becoming larger than the container */
+    object-fit:fill; /* Ensure the image fits entirely inside the container */
+    position: absolute;
+}
+
+/* Active slide (visible) */
+.slide.active {
+    opacity: 1;
+}
+
+
+
+
+
+
+
+/* ====================
+   Categories Section Styles
+==================== */
+.categories-section h2 {
+    font-size: 2.5rem;
+    color: var(--text-color);
+    margin-top: 0px;
+    margin-bottom: 40px;
+    margin-left: 10px;
+}
+
+.category-box {
+    padding: 20px;
+    margin-left: 0px;
+}
+
+.product-row {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+    overflow-x: scroll;
+    padding-bottom: 20px;
+    white-space: nowrap;
+}
+
+.product-row::-webkit-scrollbar {
+    display: none;
+}
+
+.product-row {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.product-box {
+    width: 200px;
+    margin: 0 10px 20px 10px;
+    text-align: center;
+    border-radius: 10px;
+    padding: 15px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    background-color: var(--secondary-color);
+}
+
+.product-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.product-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.product-name {
+    font-size: 1.2rem;
+    color: var(--textt-color);
+    margin-top: 10px;
+    white-space: nowrap; /* Prevents the text from wrapping to the next line */
+    overflow: hidden; /* Hides the overflowed text */
+    text-overflow: ellipsis; /* Adds "..." when the text is too long */
+    max-width: 100%; /* Ensures that the container does not overflow */
+    display: block; /* Ensures the container takes full width */
+}
+
+.product-price {
+    font-size: 1.5rem;
+    color: var(--textt-color);
+    margin-top: 5px;
+}
+
+/* ====================
+   Footer Styles
+==================== */
+footer {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+footer .footer-links {
+    margin-bottom: 20px;
+}
+
+footer .footer-links a {
+    margin: 0 15px;
+    color: var(--textt-color);
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+footer .footer-links a:hover {
+    color: var(--bg-color);
+}
+
+footer .footer-info p {
+    font-size: 0.9rem;
+    color: var(--textt-color);
+    margin: 5px 0;
+}
+h2 {
+    text-align: center;
+}
+
+
+/* ====================
+   Responsive Design
+==================== */
+/* ====================
+   Responsive Design
+==================== */
+
+/* For smartphones (less than 576px) */
+@media only screen and (max-width: 575px) {
+    *{
+        font-size:10px;
+    }
+    .navbar .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-input {
+        width: 90%; /* Adjust to fit smaller screens */
+    }
+
+    .search-bar {
+        margin-bottom: 20px;
+    }
+
+    .product-row {
+        gap: 10px;
+    }
+
+    .product-box {
+        width: 150px; /* Smaller size for small screens */
+    }
+
+    #slideshow {
+        width: 100vw; /* Fit the screen width */
+        height: 200px; /* Adjust height for smartphones */
+    }
+
+    footer {
+        padding: 20px 10px;
+        font-size: 12px;
+    }
+    .suggestions{
+        width:70%;
+    }
+}
+
+/* For tablets (576px to 768px) */
+@media only screen and (min-width: 576px) and (max-width: 768px) {
+    .navbar .container {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .search-input {
+        width: 90%; /* Adjust width for tablets */
+    }
+
+    #slideshow {
+        width: 100vw;
+        height: 300px; /* Adjust height for tablets */
+    }
+
+    .product-box {
+        width: 180px; /* Slightly larger size for tablets */
+    }
+    .suggestions{
+        width:85%;
+    }
+
+   
+}
+
+/* For laptops (768px to 1024px) */
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+    .search-input {
+        width: 85%; /* Adjust width for laptops */
+    }
+
+    #slideshow {
+        width: 100vw;
+        height: 350px; /* Adjust height for laptops */
+    }
+
+    .suggestions{
+        width:80%;
+    }
+
+    .product-box {
+        width: 190px; /* Slightly larger size for laptops */
+    }
+}
+
+/* For desktops and larger screens (1024px and above) */
+@media only screen and (min-width: 1024px) {
+    .search-input {
+        width: 900px; /* Original size */
+    }
+
+    #slideshow {
+        width: 100%; /* Original size */
+        height: 400px; /* Original size */
+    }
+    .suggestions{
+        width:98%;
+    }
+
+    .product-box {
+        width: 200px; /* Original size */
+    }
+}

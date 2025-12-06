@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='otp.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+
+</head>
+<body>
+    <!-- Background Video -->
+    <video autoplay loop muted playsinline class="bg-video">
+        <source src="{{ url_for('static', filename='bg.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    
+    <!-- Overlay for background blur effect -->
+    <div class="bg-overlay"></div>
+    <div class="Container">
+    <!-- Content -->
+    <div class="circle"></div>
+    <div class="hanger">
+        <div class="hanger-wire left"></div>
+        <div class="hanger-wire right"></div>
+    </div>
+    <div class="shirt">
+        <div class="shirt-body">
+            <div class="login-container">
+                <form class="login-form" action="/otp" method="post">
+                    <h2>OTP Verification</h2>
+                    <div class="input-group">
+                        <b><label for="username">Enter</label></b>
+                        <input type="text" id="username" name="otp" required>
+                        <p>{{message}}</p>
+                    </div>
+                    <button type="submit" class="btn">Verify</button>
+                </form>
+            </div>
+        </div>
+        <div class="shirt-sleeve left"></div>
+        <div class="shirt-sleeve right"></div>
+    </div>
+    </div>
+    <script src="{{ url_for('static', filename='button.js') }}"></script>
+</body>
+</html>

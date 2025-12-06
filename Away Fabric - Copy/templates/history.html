@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='history.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+
+</head>
+<body>
+
+    <header>
+        <h1>Customer History</h1>
+    </header>
+
+    <main>
+        <section class="order-history">
+            <h2>Order History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Size</th>
+                        <th>Delivery Within</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in product %}
+                        <tr>
+                            <td>{{ product.order_id }}</td>
+                            <td><img src="{{ url_for('static', filename=product['image']) }}" alt="Product Image" style="max-width: 50px; max-height: 50px;"></td>
+                            <td>{{  product.quantity  }}</td>
+                            <td>{{ product.size }}</td>
+                            <td>{{ product.Delivery_Date }}</td>
+                            <td>{{ product.status }}</td>
+                        </tr>
+                    {% endfor %}
+                    <!-- Add more orders here -->
+                </tbody>
+            </table>
+        </section>
+    <footer>
+        <p>&copy; 2024 Your E-Commerce Site</p>
+    </footer>
+    <script src="{{ url_for('static', filename='button.js') }}"></script>
+</body>
+</html>

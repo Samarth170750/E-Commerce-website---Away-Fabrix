@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cart.css') }}">
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: auto; /* Enables scrolling if content overflows */
+      height: 100vh; /* Ensures the body takes the full viewport height */
+    }
+    .ody {
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: auto; /* Enables scrolling if content overflows */
+      height: 90vh; /* Ensures the body takes the full viewport height */
+      display: flex; /* Enables Flexbox */
+      justify-content: center; /* Centers the container horizontally */
+      align-items: center; /* Centers the container vertically */
+      margin: 0; /* Removes any default margin */
+      background-color: #f4f4f4; /* Optional: Add a background color */
+    }
+
+    .container {
+      max-height: 500px; /* Set a maximum height for the scrollable area */
+      overflow-y: scroll; /* Adds vertical scrolling */
+      width: 80%;
+      max-width: 60vw; /* Optional: Set a max width for responsiveness */
+      padding: 20px;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-radius: 10px; /* Optional: Add rounded corners */
+    }
+    
+    
+    /* h1, h2, h3, h4, h5, h6 {
+      text-align: center;
+    } */
+    
+    p {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+<header class="header">
+  <img src="{{ url_for('static', filename='images.png') }}" alt="Away Fabrix" style="height: 8vh;">
+</header>
+<div  class="ody">
+<div class="container">
+
+<h1>About Us</h1>
+<p>At AwayFabrix, fashion isn't just about clothes; it's about expression, confidence, and feeling your best. As a dedicated dropshipping company, we specialize in reselling a carefully curated selection of men's and women's clothing, handpicked to keep you on trend without breaking the bank. Our approach to fashion is simple: we partner with trusted suppliers to bring you the latest styles and high-quality apparel, all while providing a seamless and enjoyable shopping experience.</p>
+
+<p>We believe that fashion should be accessible to everyone, and our diverse range of products reflects this commitment. Whether you're searching for chic, everyday essentials or bold statement pieces, AwayFabrix has something for everyone. Our goal is to make it easy for you to find the perfect outfit, whether it's for work, play, or anything in between.</p>
+
+<p>At AwayFabrix, customer satisfaction is our top priority. We strive to provide exceptional service, fast shipping, and a hassle-free shopping experience, so you can focus on what really matter looking and feeling great. Join us on our journey as we continue to redefine the way you shop for fashion.</p>
+<br>
+<br>
+<h1>Shipping Policy</h1>
+
+<p>We're committed to providing convenient and reliable shipping options for our customers. Considering your warehouse or retail location, the volume of your order, and your delivery timeframe, we'll work closely with you to find the best shipping solution.</p>
+<br>
+<br>
+<h2>Shipping methods and timeframes</h2>
+
+<p>We offer shipping within the United States using reputable carriers. The estimated delivery time for standard shipping is 4-7 business days, depending on the destination. Expedited shipping options are available for an additional fee.</p>
+<br>
+<br>
+<h2>Tracking information</h2>
+
+<p>Once your order is shipped, we will provide you with a tracking number via email. You can use this tracking number to monitor the progress of your shipment and estimate the delivery date.</p>
+<br>
+<br>
+<h2>Shipping restrictions</h2>
+
+<p>Products purchased are not eligible for return under any circumstances. Customers are advised to carefully review their orders before completing the purchase to ensure accuracy and satisfaction.</p></div>
+</div>
+</body>
+</html>

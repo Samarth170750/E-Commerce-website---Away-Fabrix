@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Details Form</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='customer_detail.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script> <!-- Razorpay library added -->
+</head>
+<body>
+  <div class="form-container">
+    <h2>Customer Details Form</h2>
+
+    <form id="payment-form" action="/payment" method="POST">
+      <!-- Customer Details -->
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+      <input type="hidden" id="email" name="email" value="{{ email }}">
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+      <label for="address">Full Address:</label>
+      <textarea id="address" name="address" placeholder="Enter your full address" rows="4" required></textarea>
+
+      <label for="city">City:</label>
+      <input type="text" id="city" name="city" placeholder="Enter your city" required>
+
+      <label for="state">State:</label>
+      <input type="text" id="state" name="state" placeholder="Enter your state" required>
+
+      <label for="country">Country:</label>
+      <input type="text" id="country" name="country" placeholder="Enter your country" required>
+
+      <label for="pincode">Pincode:</label>
+      <input type="text" id="pincode" name="pincode" placeholder="Enter your pincode" required>
+
+      <label>Total Price:</label>
+      <span>{{ amount }}</span>
+
+      <!-- Hidden Inputs for Razorpay Payment -->
+      <input type="hidden" id="razorpay_payment_id" name="razorpay_payment_id">
+      <input type="hidden" id="razorpay_order_id" name="razorpay_order_id">
+      <input type="hidden" id="razorpay_signature" name="razorpay_signature">
+
+      <!-- Button -->
+      <button id="rzp-button" type="button">Place the order and Pay</button>
+    </form>
+  </div>
+
+  <script>
+    // Enable or disable button based on local storage
+    
+
+    // Attach click event to Razorpay button
+    document.getElementById('rzp-button').onclick = function (e) {
+      e.preventDefault(); // Prevent default button behavior
+
+      // Change button text to "Processing..."
+      const button = document.getElementById('rzp-button');
+      button.disabled = true;
+      button.innerText = "Processing...";
+
+      // Get user input values
+      const userName = document.getElementById('name').value;
+      const userPhone = document.getElementById('phone').value;
+      const useremail = document.getElementById('email').value;
+
+      if (!userName || !userPhone) {
+        alert("Please fill in your name and phone number.");
+        button.disabled = false;
+        button.innerText = "Place the order and Pay";
+        return;
+      }
+
+      // Razorpay options configuration with dynamic prefill
+      const options = {
+        "key": "{{ key }}", // Replace with your Razorpay Test Key
+        "amount": "{{ amount }}", // Amount in paise
+        "currency": "INR",
+        "name": "Test Payment",
+        "description": "Payment for your order",
+        "order_id": "{{ order_id }}", // Replace with your Razorpay Order ID
+        "prefill": {
+          "name": userName, // Dynamic name from input
+          "email": useremail, // Example email (you can make this dynamic too)
+          "contact": userPhone, // Dynamic phone number from input
+          "method": "upi", // Default payment method
+          "vpa": "success@razorpay" // Replace with your UPI ID
+        },
+        "handler": function (response) {
+          if (response.razorpay_payment_id && response.razorpay_order_id && response.razorpay_signature) {
+            // Populate form with payment details
+            document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+            document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
+            document.getElementById('razorpay_signature').value = response.razorpay_signature;
+
+            // Disable the button after successful payment
+            document.getElementById('rzp-button').disabled = true;
+            document.getElementById('rzp-button').innerText = "Payment Completed";
+
+            // Mark payment completion in localStorage
+            localStorage.setItem('payment_completed', 'true');
+
+            // Submit the form
+            document.getElementById('payment-form').submit();
+          } else {
+            alert("Payment failed! Please try again.");
+            // Re-enable the button if payment fails
+            button.disabled = false;
+            button.innerText = "Place the order and Pay";
+          }
+        },
+        "theme": {
+          "color": "#528FF0" // Razorpay theme color
+        }
+      };
+
+      // Initialize Razorpay instance
+      const rzp = new Razorpay(options);
+      rzp.open(); // Open Razorpay payment modal
+    };
+  </script>
+
+</body>
+</html>

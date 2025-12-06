@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='error.css') }}">
+    <!-- Link to external CSS -->
+</head>
+<body>
+    <div class="container">
+        <div class="cross">&times;</div> <!-- Red cross with pulse effect -->
+        <p>{{ body_message }}</p>
+        <button onclick="window.location.href='{{ path }}'">OK</button>
+    </div>
+    <script src="{{ url_for('static', filename='button.js') }}"></script>
+</body>
+</html>

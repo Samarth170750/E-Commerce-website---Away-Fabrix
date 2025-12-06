@@ -1,0 +1,235 @@
+/* General Styles */
+:root {
+  --bg-color: #f4f4f4;
+  --primary-color:#36393f;
+  --secondary-color: #828b9d;
+  --text-color: #030303;
+  --textt-color:white;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  animation: fadeIn 1s ease-in;
+}
+
+.header {
+  background-color: var(--primary-color);
+  color: var(--textt-color);
+  text-align: center;
+  padding: 15px 0;
+  animation: slideDown 0.8s ease-out;
+}
+
+h1, h2 {
+  margin: 0;
+}
+
+.cart--container {
+  display: flex;
+  flex-direction: column; /* Stack the image and text vertically */
+  align-items: center;    /* Horizontally center the items */
+  justify-content: center; /* Vertically center the items */
+  height: 80vh;          /* Set the height of the container to the full viewport */
+}
+
+.cart--container img {
+  margin-bottom: 20px;    /* Add some spacing between the image and text */
+}
+
+.cart--container h1 {
+  font-size: 2rem;        /* Adjust the font size for the heading */
+  color: #333;            /* Optional: Set a text color */
+}
+
+
+.cart-container {
+  padding: 15px;
+  max-width: 100%;
+  margin: 20px auto;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  animation: zoomIn 0.7s ease-out;
+  overflow-x: auto;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.cart-table th, .cart-table td {
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+
+.cart-table th {
+  background-color: var(--primary-color);
+  color: var(--textt-color);
+}
+
+.product-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.product-info img {
+  max-width: 80px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 4px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-info img:hover {
+  transform: scale(1.1);
+}
+
+input[type="number"] {
+  width: 60px;
+  padding: 5px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+input[type="number"]:focus {
+  background-color: #e3f2fd;
+}
+
+.remove-btn {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.cart-summary {
+  background-color: var(--secondary-color);
+  color:var(--textt-color);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.1); /* Horizontal, Vertical, Blur, Spread, Color */
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.checkout-btn {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: var(--textt-color);
+  border: none;
+  padding: 15px 0;
+  cursor: pointer;
+  border-radius: 5px;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.checkout-btn:hover {
+  background-color: var(--primary-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .cart-container {
+    padding: 0px;
+  }
+  .cart--container{
+    padding: 0px;
+  }
+  .cart--container img{
+    max-width: 80vw;
+  }
+
+  .cart-table th, .cart-table td {
+    font-size: 8px; /* Reduce overall font size */
+    padding: 6px; /* Reduce padding for table cells */
+  }
+
+  .product-info {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .product-info img {
+    max-width: 50px;
+  }
+
+  .remove-btn {
+    padding: 6px 10px;
+    font-size: 8px;
+  }
+
+  input[type="number"] {
+    width: 40px; /* Smaller width for quantity input */
+    font-size: 8px; /* Adjust font size */
+    padding: 3px; /* Adjust padding */
+  }
+
+  td:nth-child(5) { /* Target Discount Price column */
+    font-size: 12px; /* Reduce font size for Discount Price */
+  }
+
+  .checkout-btn {
+    padding: 12px 0;
+    font-size: 10px;
+  }
+
+  .summary-item {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 10px;
+  }
+
+}
+
+

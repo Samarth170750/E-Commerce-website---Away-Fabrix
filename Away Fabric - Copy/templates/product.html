@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='product.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+
+</head>
+<body>
+    <button class="go-back-btn" onclick="window.location.href='/home'">&#8592;</button>
+
+    <div class="product-container">
+        <!-- Back Button -->
+
+        <!-- Product Gallery -->
+        <div class="product-gallery">
+            <div class="main-image">
+                <img id="mainProductImage" src="{{ url_for('static', filename=product['images']) }}" alt="Product Image">
+            </div>
+        </div>
+
+        <!-- Product Details Section -->
+        <div class="product-details">
+            <h1>{{ product.name }}</h1>
+
+            <div class="rating">
+                <h3>Average Rating:</h3>
+                <p>{{ product.average_rating }}★</p>
+            </div>
+
+            
+            <!-- Color Selection -->
+            <div class="color-selection">
+                <h3>Available Colors:</h3>
+                <div class="colors">
+                    {% for i in range(colors|length) %}
+                        <a href="/product?product_id={{ ids[i] }}">
+                            <button class="color-option" style="background-color: {{ colors[i] }};" title="Color: {{ colors[i] }}"></button>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Add to Cart Form -->
+            <form method="POST" action="/add_to_cart">
+                <!-- Hidden Product ID -->
+                <input type="hidden" name="product_id" value="{{ product._id }}">
+
+                <!-- Size Selection -->
+                <div class="size-selection">
+                    <h3>Select Size:</h3>
+                    <select name="size" id="size" required>
+                        {% for size in product.sizes %}
+                        <option value="{{ size }}">{{ size }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Quantity Selection -->
+                <div class="quantity-selection">
+                    <h3>Quantity:</h3>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                </div>
+
+                <!-- Product Price -->
+                <h3>Price:</h3>
+                {% if product.discount_price == 0 %}
+                    <p class="price">₹{{ product.selling_price }}</p>
+                {% else %}
+                    <p class="original-price" style="color: black;">₹{{ product.selling_price }}</p>
+                    <p class="discount-percentage" style="color: red; font-size: 25px;">
+                        -{{ (product.discount_price / product.selling_price) * 100 }}%
+                    </p>
+                    <p class="price">₹{{ product.selling_price - product.discount_price }}</p>
+                {% endif %}
+
+
+                <!-- Product Description -->
+                <h3>Description:</h3>
+                <div class="description">
+                    <p>{{ formatted_description | safe }}</p>
+                </div>
+                <!-- Add to Cart Button -->
+                <button type="submit" class="add-to-cart">Add to Cart</button>
+            </form>
+
+            <!-- Review Section -->
+            <div class="review-section">
+                <h3>Customer Reviews</h3>
+                <div class="review-list">
+                    {% for reviews in product.reviews[:20] %}
+                        <div class="review">
+                            <div class="review-header">
+                                <strong>{{ reviews.email_id }}</strong>
+                                <span class="review-date">{{ reviews.date }}</span>
+                            </div>
+                            <p class="review-rating">Rating: {{ reviews.rate }}★</p>
+                            <p class="review-text">{{ reviews.review_text | safe }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+                <form method="POST" action="/submit_review">
+                    
+                    <h4>Write a Review:</h4>
+                    <textarea name="review_text" placeholder="Enter your review" required></textarea>
+                    <input type="hidden" name="product_id" value="{{ product._id }}">
+                    <div class="review-rating-input">
+                        <label for="review_rating">Rating:</label>
+                        <select name="rating" id="review_rating" required>
+                            <option value="1">1★</option>
+                            <option value="2">2★</option>
+                            <option value="3">3★</option>
+                            <option value="4">4★</option>
+                            <option value="5">5★</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-review">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='button.js') }}"></script>
+</body>
+</html>

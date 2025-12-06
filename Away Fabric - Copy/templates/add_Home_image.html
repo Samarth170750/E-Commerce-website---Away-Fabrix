@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Home Image</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_Home_image.css') }}">
+</head>
+<body>
+    <form action="{{ url_for('add_HomeImage') }}" method="POST" enctype="multipart/form-data">
+        <div class="container">
+            <!-- Single Image Input -->
+            <div class="image-container">
+                <label for="image">Add Home Image:</label>
+                <input type="file" name="image" id="image" accept="image/*" required>
+                <!-- Image Preview -->
+                <div id="imagePreviewContainer" style="display: none;">
+                    <h3>Image Preview:</h3>
+                    <img id="imagePreview" src="" alt="Image Preview" style="max-width: 200px; max-height: 200px;">
+                </div>
+            </div>
+            <button type="submit" id="submit">Add Image</button>
+            <a href="{{ url_for('Home_image') }}">
+                <button type="button" id="backButton">Back to Home Images</button>
+            </a>
+        </div>
+    </form>
+
+    <script src="{{ url_for('static', filename='add_product.js') }}"></script>
+</body>
+</html>

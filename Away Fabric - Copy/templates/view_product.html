@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Product</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_product.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+
+</head>
+<body>
+    <form action="{{ url_for('edit_product') }}" enctype="multipart/form-data">
+        <div class="container">
+
+            <!-- Single Image Input -->
+            <div class="image-container">
+                <label for="image">Product Image:</label>
+                <!-- Image Preview -->
+                <div id="imagePreviewContainer">
+                    <h3>Image Preview:</h3>
+                    <img id="imagePreview" src="{{ url_for('static', filename=product['images']) }}" alt="Image Preview" style="max-width: 200px; max-height: 200px;">
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h1>View Product</h1>
+                
+                <label for="name">Product Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter product name" value="{{ product.name }}" required>
+                <input  type="hidden" name="edit_id" value="{{ product._id }}">
+
+
+                <label for="Selling Price">Selling Price: </label>
+                <input type="number" id="selling_price" name="selling_price" step="0.01" placeholder="Selling price" min="0" value="{{ product.selling_price }}" required>
+
+                <label for="Original Price">Original Price:</label>
+                <input type="number" id="original_price" name="original_price" step="0.01" placeholder="Original price" min="0" value="{{ product.original_price }}" required>
+
+                <label for="Discount Price">Discount Price:</label>
+                <input type="number" id="discount_price" name="discount_price" step="1" placeholder="Discount %" min="0" value="{{ (product.discount_price/product.selling_price)*100 }}" required>
+
+                <label for="Category">Category:</label>
+                <input type="text" id="category" name="category" placeholder="Enter product category" value="{{ product.category }}" required>
+
+                <label for="Sub Category">Subcategory:</label>
+                <input type="text" id="subcategory" name="subcategory" placeholder="Enter product subcategory" value="{{ product.subcategory }}" required>
+
+                <!-- Single Color Input -->
+                <label for="color">Color:</label>
+                <input type="text" id="color" name="color" placeholder="Enter color" value="{{ product.colors }}" required>
+
+                <!-- Sizes Section -->
+                <label for="Size">Sizes:</label>
+                <div id="sizeList" class="size-wrapper">
+                    {% for size in product.sizes %}
+                        <div class="size-input-wrapper">
+                            <input type="text" name="sizes[]" placeholder="Enter size" value="{{ size }}" required>
+                        </div>
+                    {% endfor %}
+                </div>
+                <button type="button" id="addSizeBtn">Add Another Size</button>
+
+                <!-- Product Keywords Section -->
+                <label for="Product Keywords">Product Keywords:</label>
+                <div id="keywordsList" class="keywords-wrapper">
+                    {% for keyword in product.keywords %}
+                        <div class="keywords-input-wrapper">
+                            <input type="text" name="product_keywords[]" placeholder="Enter product keyword" value="{{ keyword }}" required>
+                        </div>
+                    {% endfor %}
+
+                </div>
+                <button type="button" id="addKeywordsBtn">Add Another Keyword</button>
+
+                <label for="Description">Description:</label>
+                <textarea id="description" name="description" rows="4" placeholder="Enter product description" required>{{ product.description }}</textarea>
+
+                <button type="submit" id="submit">Edit Product</button>
+            </div>
+
+            <!-- Back Button -->
+            <a href="{{ url_for('Product_List') }}">
+                <button type="button" id="backButton">Back to Product List</button>
+            </a>
+        </div>
+    </form>
+
+    <script src="{{ url_for('static', filename='add_product.js') }}"></script>
+
+</body>
+</html>

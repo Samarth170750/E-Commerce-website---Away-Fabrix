@@ -1,0 +1,329 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #e0e0e0;
+    --primary-color:#36393f;
+    --secondary-color: #828b9d;
+    --text-color: #030303;
+    --textt-color:white;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--bg-color);
+    overflow: hidden; /* Prevent scrolling */
+}
+
+/* Main Container */
+.Container {
+    position: relative; /* Ensure relative positioning */
+    width: 100%;
+    height: 100%; /* Full height */
+    display: flex; /* Flexbox for centering */
+    justify-content: center; /* Horizontal centering */
+    align-items: center; /* Vertical centering */
+    flex-direction: column; /* Stack children vertically */
+    margin: 0 auto; /* Ensure horizontal centering in case of limited width */
+    z-index: 1;
+    top:5%;
+}
+
+/* Hanger Design */
+.hanger {
+    position: absolute;
+    top: 110px;
+    width: 300px; /* Adjusted for proportional width */
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hanger-wire {
+    position: absolute;
+    height: 13px;
+    background-color: var(--primary-color);
+    border-radius: 10px;
+}
+
+.hanger-wire.left {
+    right: 48px;
+    width: 150px;
+    transform: rotate(45deg);
+    transform-origin: right;
+}
+
+.hanger-wire.right {
+    left: 48px;
+    width: 150px;
+    transform: rotate(-45deg);
+    transform-origin: left;
+}
+
+.hanger-wire.center {
+    width: 50px;
+    height: 8px;
+    background-color: var(--primary-color);
+    border-radius: 4px;
+    top: -50px;
+    transform: rotate(0deg);
+}
+
+/* Shirt Design */
+.shirt {
+    position: absolute;
+    top: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    width: 300px;
+    height: 400px;
+}
+
+.shirt-body {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.shirt-sleeve {
+    position: absolute;
+    top: 0;
+    width: 80px;
+    height: 200px;
+    background-color: var(--bg-color);
+    border-radius: 10px;
+}
+
+.shirt-sleeve.left {
+    left: -80px;
+    transform: rotate(45deg);
+}
+
+.shirt-sleeve.right {
+    right: -80px;
+    transform: rotate(-45deg);
+}
+
+.circle {
+    position: absolute;
+    top: 52px; /* Adjust this to align it with the hanger */
+    transform: translateX(-50%); /* Correct for horizontal centering */
+    width: 35px;
+    height: 35px;
+    background-color: transparent;
+    border-radius: 50%;
+    border: 5px solid transparent;
+    border-left-color: black;
+    border-top-color: black;
+    border-bottom-color: black;
+    transform: rotate(20deg);
+}
+
+/* Login Form */
+.login-container {
+    background-color: var(--bg-color);
+    width: 300px;
+    padding: 20px;
+    position: absolute; /* Use absolute positioning */
+    top: 50%; /* Center vertically */
+    left: 50%; /* Center horizontally */
+    transform: translate(-50%, -50%); /* Adjust for centering */
+}
+
+/* Form and Text Styling */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #010101;
+}
+
+.input-group {
+    margin-bottom: 12px;
+}
+
+.input-group label {
+    font-size: 14px;
+    color: #010101;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Button Styling */
+.btn {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: var(--textt-color);
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background-color: #616161;
+}
+
+/* Background Video Styling */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+    z-index: -1;
+    filter: blur(2px) brightness(0.8) contrast(1.5);
+}
+
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* Switch Form */
+.switch-form {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.switch-form a {
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.switch-form a:hover {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.apply {
+    margin-bottom: 2px;
+}
+
+.apply a {
+    margin-bottom: 2px;
+}
+
+/* Responsive Styling */
+@media (min-width: 481px) and (max-width: 1024px) {
+    .bg-video {
+        filter: blur(1.5px) brightness(0.85) contrast(1.4);
+    }
+
+    .Container {
+        flex-direction: column;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .bg-video {
+        filter: blur(1.5px) brightness(0.85) contrast(1.4); /* Adjusts filter for smaller devices */
+        width: 100vw; /* Full viewport width */
+        height: 100vh;
+    }
+    .Container{
+        top: 5vh;
+    }
+}
+
+/* Media Query for Very Small Screens */
+@media (max-width: 480px) {
+    .bg-video {
+        filter: blur(1px) brightness(0.9) contrast(1.3); /* Further adjustments for small devices */
+        width: 100vw; /* Full viewport width */
+        height: 100vh;
+    }
+    .login-container {
+        height: 340px;
+        width: 250px;
+    }
+    
+    .shirt {
+        position: absolute;
+        top: 180px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        flex-direction: column;
+        width: 250px;
+        height: 360px;
+    }
+    .shirt-body {
+        margin-bottom: 0px;
+    }
+    .shirt-sleeve {
+        width: 50px;
+        height: 100px;
+    }
+    .shirt-sleeve.left {
+        left: -35px;
+    }
+    .shirt-sleeve.right {
+        right: -35px;
+    }
+    .Container{
+        top: 5vh;
+    }
+}
+
+@media (max-width: 1024px) {
+    .bg-video {
+        filter: blur(1px) brightness(0.9) contrast(1.3); /* Further adjustments for small devices */
+        width: 100vw; /* Full viewport width */
+        height: 100vh;
+    }
+    .login-container {
+        height: 340px;
+        width: 250px;
+    }
+    .shirt {
+        top: 180px;
+        width: 250px;
+        height: 360px;
+    }
+    .shirt-body {
+        margin-bottom: 0px;
+    }
+    .shirt-sleeve {
+        width: 50px;
+        height: 100px;
+    }
+    .shirt-sleeve.left {
+        left: -35px;
+    }
+    .shirt-sleeve.right {
+        right: -35px;
+    }
+    .Container{
+        top: 5vh;
+    }
+}

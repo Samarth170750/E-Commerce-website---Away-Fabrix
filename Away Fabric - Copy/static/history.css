@@ -1,0 +1,213 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #f4f4f4;
+    --primary-color:#36393f;
+    --secondary-color: #828b9d;
+    --text-color: #030303;
+    --textt-color:white;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: #333;
+}
+
+header {
+    background-color: var(--primary-color);  /* Blue background for header */
+    color: var(--textt-color);
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--textt-color);
+    text-decoration: none;
+    font-size: 18px;
+}
+
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    margin-bottom: 30px;
+    background-color: #fff;  /* White background for section */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: var(--text-color);  /* Blue text color for headings */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+table th {
+    background-color: var(--primary-color);
+    color: var(--textt-color);  /* Light blue background for table headers */
+}
+
+.wishlist-items {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.wishlist-items .item {
+    width: 150px;
+    text-align: center;
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.wishlist-items .item img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.wishlist-items .item button {
+    margin-top: 10px;
+    padding: 5px 10px;
+    background-color: var(--primary-color);  /* Blue button color */
+    color: var(--textt-color);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: var(--primary-color);  /* Blue background for footer */
+    color: var(--textt-color);
+    margin-top: 40px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* Responsive Styles */
+@media only screen and (min-width: 1201px) {
+    main {
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    table th, table td {
+        font-size: 16px;
+    }
+}
+
+@media only screen and (max-width: 1200px) and (min-width: 769px) {
+    main {
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    table th, table td {
+        padding: 8px;
+        font-size: 14px;
+    }
+}
+
+@media only screen and (max-width: 768px) and (min-width: 481px) {
+    body {
+        padding: 0 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    table th, table td {
+        padding: 8px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .wishlist-items {
+        display: block;
+    }
+
+    .wishlist-items .item {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    footer {
+        padding: 15px;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    header {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    table {
+        font-size: 8px;
+    }
+
+    table th, table td {
+        padding: 6px;
+    }
+
+    .wishlist-items .item {
+        width: 100%;
+        padding: 15px;
+    }
+
+    footer {
+        font-size: 12px;
+        padding: 10px;
+    }
+}

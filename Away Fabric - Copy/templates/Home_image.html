@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Image Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='allover.css') }}">
+
+   
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="/Order_Status">Order Status</a></li>
+                <li><a href="/Product_List" >Product</a></li>
+            </ul>
+        </div>
+        <div class="main-content" id="main-content">
+            <h1>Home Image</h1>
+            <div>
+                <div class="product-grid" id="product-grid">
+                    {% for product in Images %}  <!-- Limit to first 15 products -->
+                        <div class="product-card">
+                            <img src="{{ url_for('static', filename=product['image']) }}">
+                            <div class="product-actions">
+                                <form action="/delete_image" method="POST" onsubmit="return confirm('Are you sure you want to delete this {{ product.name }}?');">
+                                    <input type="hidden" name="id" value="{{ product._id }}">
+                                    <button type="submit" class="delete-button">Delete</button>
+                                </form>     
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>                               
+                <form action="/add_HomeImage">
+                    <button type="submit" class="add">Add Home Image</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+
+</body>
+</html>
